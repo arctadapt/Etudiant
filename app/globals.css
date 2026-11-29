@@ -223,3 +223,15 @@ textarea.input { min-height: 5.5rem; resize: vertical; }
   .tile__foto { border-radius: 18px; }
   .page h1 { margin-bottom: 1.25rem; }
 }
+
+/* Accessible product motion; checkout and drawer geometry remain unchanged. */
+@keyframes etudiant-enter{from{opacity:.35;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+.hero__in>div:first-child>:is(h1,p,.hero__cta){animation:etudiant-enter .55s cubic-bezier(.2,.75,.25,1) both}
+.hero__in>div:first-child>p{animation-delay:70ms}.hero__in>div:first-child>.hero__cta{animation-delay:140ms}
+.tile__foto img{transition:scale .45s cubic-bezier(.2,.75,.25,1)}.btn:not(:disabled):active{scale:.97}
+@media(hover:hover) and (pointer:fine){.tile:hover .tile__foto img{scale:1.045}}
+@supports(animation-timeline:view()){
+.steps__in>li,.section__head,.tile__foto{animation:etudiant-enter linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+@media(min-width:900px){@keyframes etudiant-parallax{from{translate:0 8px}to{translate:0 -24px}}.collage{animation:etudiant-parallax linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}
+}}
