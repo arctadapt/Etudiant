@@ -22,7 +22,9 @@ export default async function Home() {
         <section className="hero">
           <div className="wrap hero__in">
             <div>
-              <h1>Jajan manis buatan anak SMK Bandung</h1>
+              <h1>{['Jajan', 'manis', 'buatan', 'anak', 'SMK', 'Bandung'].map((word, i) => (
+                <span key={word}>{i > 0 && ' '}<span className="hero__word">{word}</span></span>
+              ))}</h1>
               <p>Mochi lumer, sandwich buah, dan camilan gurih. Pilih, isi data, lalu kirim pesananmu lewat WhatsApp.</p>
               <div className="hero__cta">
                 <a href="#menu" className="btn btn--kuning">Lihat menu</a>
