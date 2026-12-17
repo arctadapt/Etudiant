@@ -73,6 +73,37 @@ p { margin: 0; }
 .collage .sticker small { font-size: .7rem; font-weight: 600; }
 @media (max-width: 860px) { .hero__in { grid-template-columns: 1fr; } .collage { max-width: 30rem; } }
 
+/* ---------- hero motion: staggered copy, synchronized with collage ---------- */
+.hero h1,
+.hero p,
+.hero__cta > a {
+  animation: heroTextIn .75s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+.hero h1 { animation-delay: .04s; }
+.hero p { animation-delay: .16s; }
+.hero__cta > a:nth-child(1) { animation-delay: .28s; }
+.hero__cta > a:nth-child(2) { animation-delay: .36s; }
+.hero__cta > a {
+  transition: background-color .2s ease, transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+}
+.hero__cta > a:focus-visible { animation: none; }
+.collage .sticker { animation: heroStickerIn .65s .4s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes heroTextIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroStickerIn {
+  from { opacity: 0; transform: rotate(-15deg) scale(.85); }
+  to { opacity: 1; transform: rotate(-9deg) scale(1); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero__cta > a:hover { transform: translateY(-3px); box-shadow: 0 6px 0 rgb(31 42 34 / .13); }
+}
+.hero__cta > a:active { transform: translateY(1px); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__cta > a:hover, .hero__cta > a:active { transform: none; }
+}
+
 /* ---------- stiker harga: motif utama ---------- */
 .sticker { position: absolute; display: grid; place-content: center; text-align: center; width: 4.2rem; height: 4.2rem; border-radius: 50%; background: var(--kuning);
   box-shadow: 0 0 0 3px var(--paper); font: 800 1.05rem/1.05 var(--display); transform: rotate(-9deg); color: var(--ink); }
