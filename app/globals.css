@@ -63,45 +63,109 @@ p { margin: 0; }
 .hero p { margin-top: 1.25rem; max-width: 34ch; font-size: 1.15rem; color: var(--muted); }
 .hero__cta { margin-top: 2rem; display: flex; gap: .75rem; flex-wrap: wrap; }
 .collage { position: relative; aspect-ratio: 1 / 1.02; }
-.collage__img { position: absolute; border-radius: 28px; overflow: hidden; background: var(--mochi); animation: jatuh .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+.collage__img { position: absolute; border-radius: 28px; overflow: hidden; background: var(--mochi);  }
 .collage__img img { width: 100%; height: 100%; object-fit: cover; }
 .collage__a { left: 0; top: 0; width: 62%; aspect-ratio: 4 / 5; }
-.collage__b { right: 0; top: 12%; width: 40%; aspect-ratio: 1; transform: rotate(4deg); animation-delay: .12s; }
-.collage__c { right: 5%; bottom: 0; width: 46%; aspect-ratio: 1; transform: rotate(-3deg); animation-delay: .24s; }
-@keyframes jatuh { from { opacity: 0; translate: 0 -28px; } }
+.collage__b { right: 0; top: 12%; width: 40%; aspect-ratio: 1; transform: rotate(4deg); }
+.collage__c { right: 5%; bottom: 0; width: 46%; aspect-ratio: 1; transform: rotate(-3deg); }
 .collage .sticker { left: 48%; top: 56%; width: 7rem; height: 7rem; font-size: 1.05rem; z-index: 2; }
 .collage .sticker small { font-size: .7rem; font-weight: 600; }
 @media (max-width: 860px) { .hero__in { grid-template-columns: 1fr; } .collage { max-width: 30rem; } }
 
-/* ---------- hero motion: staggered copy, synchronized with collage ---------- */
-.hero h1,
-.hero p,
-.hero__cta > a {
-  animation: heroTextIn .75s cubic-bezier(.2, .8, .2, 1) backwards;
+/* ---------- landing motion: editorial typography and coordinated reveal ---------- */
+.hero h1 { text-wrap: balance; }
+.hero__word {
+  display: inline-block;
+  animation: heroWordIn .82s cubic-bezier(.16, 1, .3, 1) backwards;
 }
-.hero h1 { animation-delay: .04s; }
-.hero p { animation-delay: .16s; }
-.hero__cta > a:nth-child(1) { animation-delay: .28s; }
-.hero__cta > a:nth-child(2) { animation-delay: .36s; }
+.hero h1 > span:nth-child(1) .hero__word { animation-delay: .06s; }
+.hero h1 > span:nth-child(2) .hero__word { animation-delay: .13s; }
+.hero h1 > span:nth-child(3) .hero__word { animation-delay: .20s; }
+.hero h1 > span:nth-child(4) .hero__word { animation-delay: .27s; }
+.hero h1 > span:nth-child(5) .hero__word { animation-delay: .34s; }
+.hero h1 > span:nth-child(6) .hero__word { animation-delay: .41s; }
+@keyframes heroWordIn {
+  from { opacity: 0; transform: translateY(.65em); clip-path: inset(100% -10% -15% -10%); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(-15% -10% -15% -10%); }
+}
+.hero p, .hero__cta > a {
+  animation: heroTextIn .78s cubic-bezier(.16, 1, .3, 1) backwards;
+}
+.hero p { animation-delay: .29s; }
+.hero__cta > a:nth-child(1) { animation-delay: .43s; }
+.hero__cta > a:nth-child(2) { animation-delay: .51s; }
+@keyframes heroTextIn {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
 .hero__cta > a {
-  transition: background-color .2s ease, transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+  transition: background-color .22s ease, transform .28s cubic-bezier(.16, 1, .3, 1), box-shadow .28s ease;
 }
 .hero__cta > a:focus-visible { animation: none; }
-.collage .sticker { animation: heroStickerIn .65s .4s cubic-bezier(.2, .8, .2, 1) backwards; }
-@keyframes heroTextIn {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+
+/* Individual transforms preserve each photograph's original rotation. */
+.collage__img {
+  animation: heroPhotoIn 1.05s cubic-bezier(.16, 1, .3, 1) backwards;
 }
+.collage__a { --photo-x: -15px; --photo-y: 28px; animation-delay: .08s; }
+.collage__b { --photo-x: 16px; --photo-y: -24px; animation-delay: .22s; }
+.collage__c { --photo-x: 14px; --photo-y: 26px; animation-delay: .36s; }
+@keyframes heroPhotoIn {
+  from { opacity: 0; translate: var(--photo-x, 0) var(--photo-y, 20px); scale: .91; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+.collage__img img {
+  animation: heroPhotoZoom 1.55s cubic-bezier(.16, 1, .3, 1) backwards;
+  animation-delay: inherit;
+  transition: transform .65s cubic-bezier(.16, 1, .3, 1);
+}
+@keyframes heroPhotoZoom {
+  from { scale: 1.12; }
+  to { scale: 1; }
+}
+.collage .sticker { animation: heroStickerIn .76s .57s cubic-bezier(.2, .85, .35, 1) backwards; }
 @keyframes heroStickerIn {
-  from { opacity: 0; transform: rotate(-15deg) scale(.85); }
-  to { opacity: 1; transform: rotate(-9deg) scale(1); }
+  from { opacity: 0; transform: translateY(12px) rotate(-22deg) scale(.6); }
+  65% { opacity: 1; transform: translateY(-2px) rotate(-6deg) scale(1.045); }
+  to { opacity: 1; transform: translateY(0) rotate(-9deg) scale(1); }
 }
-@media (hover: hover) and (pointer: fine) {
+
+/* Scroll-driven motion is progressive enhancement: unsupported browsers
+   retain fully visible content, and keyboard focus bypasses the reveal. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .steps__in > li,
+    #menu .section__head > *,
+    #menu .tile {
+      animation: landingScrollReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .steps__in > li:nth-child(2), #menu .section__head > p { animation-range: entry 8% entry 95%; }
+    .steps__in > li:nth-child(3) { animation-range: entry 14% entry 100%; }
+    #menu .tile:nth-child(even) { animation-range: entry 7% entry 95%; }
+    #menu .tile:focus-within { animation: none; }
+  }
+}
+@keyframes landingScrollReveal {
+  from { opacity: .15; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.hero) { scroll-behavior: smooth; }
+}
+#menu .tile__foto img { transition: transform .65s cubic-bezier(.16, 1, .3, 1); }
+#menu .tile__aksi .btn, #menu .stepper button {
+  transition: transform .22s ease, background-color .2s ease;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero__cta > a:hover { transform: translateY(-3px); box-shadow: 0 6px 0 rgb(31 42 34 / .13); }
+  .collage__img:hover img, #menu .tile:hover .tile__foto img { transform: scale(1.055); }
+  #menu .tile__aksi .btn:not(:disabled):hover { transform: translateY(-2px); }
 }
-.hero__cta > a:active { transform: translateY(1px); box-shadow: none; }
-@media (prefers-reduced-motion: reduce) {
-  .hero__cta > a:hover, .hero__cta > a:active { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__cta > a:active, #menu .tile__aksi .btn:not(:disabled):active { transform: translateY(1px); box-shadow: none; }
+  #menu .stepper button:not(:disabled):active { transform: scale(.94); }
 }
 
 /* ---------- stiker harga: motif utama ---------- */
